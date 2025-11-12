@@ -9,13 +9,15 @@ export class GeminiService {
 
   constructor(private configService: ConfigService) {
     const apiKey = this.configService.get<string>('GEMINI_API_KEY');
+    
     if (!apiKey) {
       throw new Error('GEMINI_API_KEY is not defined in environment variables');
     }
+    
     this.genAI = new GoogleGenerativeAI(apiKey);
   }
 
-  async generateContent(prompt: string, modelName = 'gemini-pro') {
+  async generateContent(prompt: string, modelName = 'gemini-1.5-flash') {
     try {
       const model = this.genAI.getGenerativeModel({ model: modelName });
       const result = await model.generateContent(prompt);
@@ -30,7 +32,7 @@ export class GeminiService {
   async generateWithContext(
     prompt: string,
     context: string[],
-    modelName = 'gemini-pro',
+    modelName = 'gemini-1.5-flash',
   ) {
     try {
       const model = this.genAI.getGenerativeModel({ model: modelName });
@@ -53,7 +55,7 @@ export class GeminiService {
   async embedContent(text: string) {
     try {
       const model = this.genAI.getGenerativeModel({
-        model: 'embedding-001',
+        model: 'text-embedding-004',
       });
       const result = await model.embedContent(text);
       return result.embedding;
